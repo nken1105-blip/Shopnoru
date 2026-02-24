@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Liên Quân Auto Delivery</title>
+
+<style>
+body{
+background:#020617;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+header{
+background:#9333ea;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:#0f172a;
+padding:10px;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-weight:bold;
+}
+
+button{
+background:#9333ea;
+border:none;
+padding:8px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.admin{
+background:#0f172a;
+margin:20px;
+padding:10px;
+border-radius:10px;
+display:none;
+}
+
+input{
+display:block;
+margin:5px;
+padding:8px;
+width:90%;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+SHOP AUTO DELIVERY
+<button onclick="login()">Admin</button>
+</header>
+
+<div class="grid" id="shop"></div>
+
+<div class="admin" id="adminPanel">
+
+<h3>Thêm acc</h3>
+
+<input id="name" placeholder="Tên acc">
+<input id="skin" placeholder="Skin">
+<input id="rank" placeholder="Rank">
+<input id="price" placeholder="Giá">
+<input id="img" placeholder="Link ảnh">
+<input id="user" placeholder="Tài khoản">
+<input id="pass" placeholder="Mật khẩu">
+
+<button onclick="add()">Thêm</button>
+
+</div>
+
+<script>
+
+let password="admin123";
+
+let accs=JSON.parse(localStorage.getItem("accs"))||[];
+
+function save(){
+localStorage.setItem("accs",JSON.stringify(accs));
+}
+
+function render(){
+
+shop.innerHTML="";
+
+accs.forEach((acc,i)=>{
+
+if(acc.sold) return;
+
+shop.innerHTML+=`
+
+<div class="card">
+
+<img src="${acc.img}" width="100%">
+
+<h3>${acc.name}</h3>
+
+<p>Skin: ${acc.skin}</p>
+
+<p>Rank: ${acc.rank}</p>
+
+<p class="price">${acc.price}đ</p>
+
+<button onclick="buy(${i})">Mua ngay</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function buy(i){
+
+let acc=accs[i];
+
+acc.sold=true;
+
+save();
+
+alert(
+"Tài khoản: "+acc.user+
+"\\nMật khẩu: "+acc.pass
+);
+
+render();
+
+}
+
+function login(){
+
+let p=prompt("Mật khẩu admin");
+
+if(p==password){
+
+adminPanel.style.display="block";
+
+}
+
+}
+
+function add(){
+
+accs.push({
+
+name:name.value,
+skin:skin.value,
+rank:rank.value,
+price:price.value,
+img:img.value,
+user:user.value,
+pass:pass.value,
+sold:false
+
+});
+
+save();
+
+render();
+
+alert("Đã thêm");
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Liên Quân Auto Delivery</title>
+
+<style>
+body{
+background:#020617;
+color:white;
+font-family:Arial;
+margin:0;
+}
+
+header{
+background:#9333ea;
+padding:15px;
+text-align:center;
+font-size:24px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+padding:20px;
+}
+
+.card{
+background:#0f172a;
+padding:10px;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-weight:bold;
+}
+
+button{
+background:#9333ea;
+border:none;
+padding:8px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.admin{
+background:#0f172a;
+margin:20px;
+padding:10px;
+border-radius:10px;
+display:none;
+}
+
+input{
+display:block;
+margin:5px;
+padding:8px;
+width:90%;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+SHOP AUTO DELIVERY
+<button onclick="login()">Admin</button>
+</header>
+
+<div class="grid" id="shop"></div>
+
+<div class="admin" id="adminPanel">
+
+<h3>Thêm acc</h3>
+
+<input id="name" placeholder="Tên acc">
+<input id="skin" placeholder="Skin">
+<input id="rank" placeholder="Rank">
+<input id="price" placeholder="Giá">
+<input id="img" placeholder="Link ảnh">
+<input id="user" placeholder="Tài khoản">
+<input id="pass" placeholder="Mật khẩu">
+
+<button onclick="add()">Thêm</button>
+
+</div>
+
+<script>
+
+let password="admin123";
+
+let accs=JSON.parse(localStorage.getItem("accs"))||[];
+
+function save(){
+localStorage.setItem("accs",JSON.stringify(accs));
+}
+
+function render(){
+
+shop.innerHTML="";
+
+accs.forEach((acc,i)=>{
+
+if(acc.sold) return;
+
+shop.innerHTML+=`
+
+<div class="card">
+
+<img src="${acc.img}" width="100%">
+
+<h3>${acc.name}</h3>
+
+<p>Skin: ${acc.skin}</p>
+
+<p>Rank: ${acc.rank}</p>
+
+<p class="price">${acc.price}đ</p>
+
+<button onclick="buy(${i})">Mua ngay</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function buy(i){
+
+let acc=accs[i];
+
+acc.sold=true;
+
+save();
+
+alert(
+"Tài khoản: "+acc.user+
+"\\nMật khẩu: "+acc.pass
+);
+
+render();
+
+}
+
+function login(){
+
+let p=prompt("Mật khẩu admin");
+
+if(p==password){
+
+adminPanel.style.display="block";
+
+}
+
+}
+
+function add(){
+
+accs.push({
+
+name:name.value,
+skin:skin.value,
+rank:rank.value,
+price:price.value,
+img:img.value,
+user:user.value,
+pass:pass.value,
+sold:false
+
+});
+
+save();
+
+render();
+
+alert("Đã thêm");
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
